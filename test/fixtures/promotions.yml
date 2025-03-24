@@ -1,0 +1,21 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  name: MyString
+  discount_type: MyString
+  discount_value: 9.99
+  start_time: 2025-03-23 23:14:43
+  end_time: 2025-03-23 23:14:43
+  buy_x_quantity: 1
+  get_y_quantity: 1
+  weight_threshold: 9.99
+
+two:
+  name: MyString
+  discount_type: MyString
+  discount_value: 9.99
+  start_time: 2025-03-23 23:14:43
+  end_time: 2025-03-23 23:14:43
+  buy_x_quantity: 1
+  get_y_quantity: 1
+  weight_threshold: 9.99

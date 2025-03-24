@@ -1,0 +1,90 @@
+<div class="max-w-3xl mx-auto pt-8 pb-24">
+  <h1 class="text-3xl font-extrabold">Your Cart</h1>
+
+  <% if @cart.cart_items.empty? %>
+    <div class="mt-6 text-center py-12 bg-white rounded-lg shadow">
+      <h3 class="mt-2 text-lg">Your cart is empty</h3>
+    </div>
+  <% else %>
+    <div class="mt-8">
+      <div class="bg-white shadow overflow-hidden rounded-lg">
+        <div class="border-t border-gray-200">
+          <dl class="sm:divide-y sm:divide-gray-200">
+            <% @cart.cart_items.each do |cart_item| %>
+              <div class="py-5 sm:grid sm:grid-cols-5 sm:gap-4 sm:px-6">
+                <dt class="text-sm font-medium text-gray-500">
+                  <%= cart_item.item.name %>
+                </dt>
+                <dd class="text-sm">
+                  <% if cart_item.item.sold_by == 'quantity' %>
+                    <%= cart_item.quantity %> units
+                  <% else %>
+                    <%= cart_item.weight %> lbs
+                  <% end %>
+                </dd>
+                <dd class="text-sm">
+                  <%= number_to_currency(cart_item.item.price) %> each
+                </dd>
+                <dd class="text-sm">
+                  <% if cart_item.applied_price && cart_item.applied_price < cart_item.total_price %>
+                    <span class="line-through text-gray-500"><%= number_to_currency(cart_item.total_price) %></span>
+                    <span class="text-red-600 font-semibold"><%= number_to_currency(cart_item.final_price) %></span>
+                    <span class="text-xs text-red-600">(Save <%= number_to_currency(cart_item.total_price - cart_item.final_price) %>)</span>
+                    <% if cart_item.applied_promotion_id.present? %>
+                      <div class="mt-1 text-xs text-indigo-600">
+                        Promotion: <%= cart_item.applied_promotion.name %>
+                      </div>
+                    <% end %>
+                  <% else %>
+                    <%= number_to_currency(cart_item.final_price) %>
+                  <% end %>
+                </dd>
+                <dd class="text-sm flex space-x-2 items-center">
+                  <div class="flex items-center space-x-2">
+                    <%= form_with url: cart_item_path(cart_item.item), method: :patch do %>
+                      <%= hidden_field_tag :item_id, cart_item.item.id %>
+                      <div class="flex rounded-md shadow-sm">
+                        <% if cart_item.item.sold_by == 'quantity' %>
+                          <%= number_field_tag :quantity, cart_item.quantity, min: 1, class: "block w-16 text-sm rounded" %>
+                        <% else %>
+                          <%= number_field_tag :weight, cart_item.weight, min: 0.5, step: 0.5, class: "block w-16 text-sm rounded" %>
+                        <% end %>
+                        <%= submit_tag 'Update', class: "ml-2 rounded" %>
+                      </div>
+                    <% end %>
+                  </div>
+
+                  <%= form_with url: cart_item_path(cart_item.item), method: :delete do %>
+                    <%= hidden_field_tag :item_id, cart_item.item.id %>
+                    <%= submit_tag 'Remove', class: "rounded" %>
+                  <% end %>
+                </dd>
+              </div>
+            <% end %>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-10 bg-white rounded-lg shadow overflow-hidden">
+      <div class="px-4 py-5 sm:p-6">
+        <dl class="space-y-2">
+          <div class="flex justify-between">
+            <dt class="text-sm text-gray-500">Subtotal</dt>
+            <dd class="text-sm font-medium"><%= number_to_currency(@cart.cart_items.sum(&:total_price)) %></dd>
+          </div>
+
+          <div class="flex justify-between">
+            <dt class="text-sm text-gray-500">Discount</dt>
+            <dd class="text-sm font-medium text-red-600">-<%= number_to_currency(@cart.cart_items.sum(&:total_price) - @cart.total_price) %></dd>
+          </div>
+
+          <div class="border-t border-gray-200 pt-4 flex justify-between">
+            <dt class="text-base font-medium">Total</dt>
+            <dd class="text-base font-medium"><%= number_to_currency(@cart.total_price) %></dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  <% end %>
+</div>

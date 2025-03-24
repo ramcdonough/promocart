@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Promocart" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+
+    <%= yield :head %>
+
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+
+    <%= stylesheet_link_tag "tailwind", "data-turbo-track": "reload" %>
+    
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-gray-50">
+    <header class="bg-indigo-600 text-white shadow w-full">
+      <div class="max-w-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-16">
+          <div class="flex items-center">
+          
+            <h1 class="text-xl font-bold">
+              <%= link_to "PromoCart", root_path, class: "text-white hover:text-indigo-100" %>
+            </h1>
+            
+            <div class="ml-10">
+              <ul class="flex space-x-6">
+                <li>
+                  <%= link_to "Products", items_path, class: "text-white hover:text-indigo-100" %>
+                </li>
+                <li>
+                  <%= link_to "Promotions", promotions_path, class: "text-white hover:text-indigo-100" %>
+                </li>
+              </ul>
+            </div>
+          </div>
+          
+          <div>
+            <%= link_to cart_path, class: "text-white hover:text-indigo-100 flex items-center" do %>
+              <span>Cart</span>
+              <% if current_cart.cart_items.any? %>
+                <span class="ml-1 inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-indigo-800">
+                  <%= current_cart.cart_items.count %>
+                </span>
+              <% end %>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <%= yield %>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+<div class="pb-5 border-b border-gray-200">
+  <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between">
+    <h1 class="text-2xl font-bold mb-0">Products</h1>
+    
+    <div class="flex flex-row gap-4">
+      <%= form_with url: items_path, method: :get, class: "flex flex-col sm:flex-row gap-4", id: "filter-form" do |f| %>
+        <div>
+          <%= f.select :category_id, 
+                       options_from_collection_for_select(Category.all, 'id', 'name', params[:category_id]), 
+                       { include_blank: "All Categories" },
+                       class: "block w-full rounded-md border-gray-300 shadow-sm",
+                       onchange: "this.form.submit();" %>
+        </div>
+        
+        <div>
+          <%= f.select :brand_id, 
+                       options_from_collection_for_select(Brand.all, 'id', 'name', params[:brand_id]), 
+                       { include_blank: "All Brands" },
+                       class: "block w-full rounded-md border-gray-300 shadow-sm", 
+                       onchange: "this.form.submit();" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div id="items_list">
+  <div class="mt-8 grid xl:grid-cols-4 gap-y-10 xl:gap-x-8">
+    <% @items.each do |item| %>
+      <%= render partial: 'shared/item_card', locals: { item: item } %>
+    <% end %>
+  </div>
+</div>
